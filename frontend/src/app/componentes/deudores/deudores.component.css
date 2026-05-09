@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+.deudores-container {
+  padding: 28px 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+}
+
+/* HEADER */
+.header { margin-bottom: 24px; }
+
+.header h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin: 0 0 4px;
+  letter-spacing: -0.3px;
+}
+
+/* FILTROS */
+.filtros {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.grupo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.grupo-filtro label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.grupo-filtro select {
+  padding: 8px 12px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+  min-width: 180px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+
+.grupo-filtro select:focus { border-color: #10b981; }
+
+.grupo-filtro select option { background: #1e293b; }
+
+.btn-refrescar {
+  background: #10b981;
+  color: #fff;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.3px;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn-refrescar:hover { background: #059669; transform: translateY(-1px); }
+
+/* ESTADÍSTICAS */
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.tarjeta-estadistica {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+
+.tarjeta-estadistica:hover { border-color: #10b981; }
+
+.tarjeta-estadistica.riesgo {
+  background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+  border-color: #ef4444;
+}
+
+.tarjeta-estadistica.monto {
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+  border-color: #10b981;
+}
+
+.tarjeta-estadistica .icono { font-size: 1.8rem; }
+
+.tarjeta-estadistica .info h4 {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+}
+
+.tarjeta-estadistica.riesgo .info h4,
+.tarjeta-estadistica.monto .info h4 { color: rgba(255,255,255,0.6); }
+
+.tarjeta-estadistica .info p {
+  margin: 4px 0 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.tarjeta-estadistica.riesgo .info p,
+.tarjeta-estadistica.monto .info p { color: #fff; }
+
+/* TABLA */
+.tabla-container {
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  overflow-x: auto;
+}
+
+.tabla-deudas {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.tabla-deudas thead tr { background: #0f172a; }
+
+.tabla-deudas th {
+  padding: 11px 16px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+  border-bottom: 1px solid #334155;
+}
+
+.tabla-deudas td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #1e293b;
+  vertical-align: middle;
+}
+
+.fila-deuda { transition: background 0.15s; }
+.fila-deuda:hover { background: #0f172a; }
+.tabla-deudas tbody tr:last-child td { border-bottom: none; }
+
+.deudor-info { display: flex; flex-direction: column; gap: 2px; }
+.deudor-info strong { font-size: 13px; font-weight: 600; color: #f1f5f9; }
+.deudor-info small  { font-size: 11px; color: #64748b; }
+.deudor-info .telefono { color: #10b981; font-size: 11px; }
+
+.monto-deuda {
+  color: #f87171;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.descripcion { max-width: 220px; font-size: 12px; color: #64748b; }
+
+.acciones { white-space: nowrap; }
+
+.btn-pagar {
+  background: #10b981;
+  color: #fff;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s, transform 0.15s;
+}
+
+.btn-pagar:hover { background: #059669; transform: scale(1.04); }
+
+/* ESTADOS */
+.cargando {
+  text-align: center;
+  padding: 56px;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.spinner {
+  border: 2px solid #334155;
+  border-top: 2px solid #10b981;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 14px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.vacio {
+  text-align: center;
+  padding: 56px;
+  background: #1e293b;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+.icono-vacio { font-size: 3rem; margin-bottom: 14px; }
+.vacio h3 { font-family: 'Space Grotesk', sans-serif; color: #f1f5f9; margin-bottom: 6px; }
+.vacio p  { font-size: 13px; color: #64748b; }

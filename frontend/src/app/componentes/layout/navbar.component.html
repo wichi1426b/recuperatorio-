@@ -1,0 +1,27 @@
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="nav-brand">
+          <div class="logo"></div>
+          <span class="brand-text">Pasanaku </span>
+        </div>
+        
+        <button class="menu-toggle" (click)="toggleMenu()">
+          ☰
+        </button>
+        
+        <div class="nav-links" [class.active]="menuAbierto()">
+          <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+            Inicio
+          </a>
+          <a routerLink="/usuarios" routerLinkActive="active">
+            Usuarios
+          </a>
+          <a routerLink="/grupos" routerLinkActive="active">
+            Grupos
+          </a>
+          <a routerLink="/deudores" routerLinkActive="active">
+            Deudores
+          </a>
+        </div>
+      </div>
+    </nav>

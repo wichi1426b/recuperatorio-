@@ -1,0 +1,106 @@
+<div class="deudores-container">
+  <div class="header">
+    <h1> Lista de Deudores</h1>
+  </div>
+  
+  <div class="filtros">
+    <div class="grupo-filtro">
+      <label>Filtrar por Grupo:</label>
+      <select [(ngModel)]="grupoFiltroId" (change)="filtrarPorGrupo()">
+        <option value="">Todos los grupos</option>
+        @for (grupo of servicio.grupos(); track grupo.id) {
+          <option [value]="grupo.id">{{ grupo.nombre }}</option>
+        }
+      </select>
+    </div>
+    <button class="btn-refrescar" (click)="filtrarPorGrupo()">
+       Refrescar
+    </button>
+  </div>
+  
+  <div class="estadisticas">
+    <div class="tarjeta-estadistica riesgo">
+      <div class="icono"></div>
+      <div class="info">
+        <h4>Deudas Pendientes</h4>
+        <p>{{ getTotalDeudas() }}</p>
+      </div>
+    </div>
+    <div class="tarjeta-estadistica monto">
+      <div class="icono"></div>
+      <div class="info">
+        <h4>Monto Total Adeudado</h4>
+        <p>$ {{ getTotalMonto() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  @if (servicio.cargando()) {
+    <div class="cargando">
+      <div class="spinner"></div>
+      <p>Cargando deudas...</p>
+    </div>
+  } @else if (servicio.deudas().length === 0) {
+    <div class="vacio">
+      <div class="icono-vacio"></div>
+      <h3>No hay deudas pendientes</h3>
+      <p>Todos los pagos están al día</p>
+    </div>
+  } @else {
+    <div class="tabla-container">
+      <table class="tabla-deudas">
+        <thead>
+          <tr>
+            <th>Deudor</th>
+            <th>Grupo</th>
+            <th>Ronda</th>
+            <th>Monto</th>
+            <th>Descripción</th>
+            <th>Fecha Deuda</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (deuda of servicio.deudas(); track deuda.id) {
+            <tr class="fila-deuda">
+              <td class="deudor-info">
+                <strong>{{ deuda.usuario?.nombre || 'Usuario no encontrado' }}</strong>
+                <small>{{ deuda.usuario?.email }}</small>
+                @if (deuda.usuario?.telefono) {
+                  <small class="telefono"> {{ deuda.usuario?.telefono }}</small>
+                }
+              </td>
+              <td>{{ deuda.grupo?.nombre || 'Grupo no encontrado' }}</td>
+              <td>Ronda #{{ deuda.ronda?.numeroRonda || '?' }}</td>
+              <td class="monto-deuda">$ {{ deuda.monto }}</td>
+              <td class="descripcion">{{ deuda.descripcion }}</td>
+              <td>{{ formatearFecha(deuda.fechaCreacion) }}</td>
+              <td class="acciones">
+                <button class="btn-pagar" (click)="marcarComoPagada(deuda.id)">
+                  Marcar Pagado
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  
+  <!-- Modal de pago (opcional) -->
+  @if (false) {
+    <div class="modal">
+      <div class="modal-contenido">
+        <h3>Registrar Pago</h3>
+        <div class="campo-formulario">
+          <label>Observación (opcional)</label>
+          <textarea rows="3" placeholder="Nota adicional sobre el pago..."></textarea>
+        </div>
+        <div class="modal-acciones">
+          <button class="btn-secundario">Cancelar</button>
+          <button class="btn-primario">Confirmar Pago</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

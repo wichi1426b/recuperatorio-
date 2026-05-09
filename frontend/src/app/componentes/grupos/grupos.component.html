@@ -1,0 +1,137 @@
+<div class="grupos-container">
+  <div class="header">
+    <h1> Grupos de Pasanaku</h1>
+    <button class="btn-primary" (click)="abrirModalCrearGrupo()">
+      ➕ Nuevo Grupo
+    </button>
+  </div>
+  
+  <div class="estadisticas">
+    <div class="tarjeta-estadistica">
+      <div class="icono"></div>
+      <div class="info">
+        <h4>Total Grupos</h4>
+        <p>{{ servicio.totalGrupos() }}</p>
+      </div>
+    </div>
+    <div class="tarjeta-estadistica">
+      <div class="icono"></div>
+      <div class="info">
+        <h4>Total Deudas</h4>
+        <p>$ {{ servicio.totalMontoDeudas() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  @if (servicio.cargando()) {
+    <div class="cargando">
+      <div class="spinner"></div>
+      <p>Cargando grupos...</p>
+    </div>
+  } @else {
+    <div class="grupos-grid">
+      @for (grupo of servicio.grupos(); track grupo.id) {
+        <div class="tarjeta-grupo">
+          <div class="tarjeta-header">
+            <h3>{{ grupo.nombre }}</h3>
+            <span class="monto">$ {{ grupo.montoPorRonda }}</span>
+          </div>
+          
+          <p class="descripcion">{{ grupo.descripcion || 'Sin descripción' }}</p>
+          
+          <div class="info-grupo">
+            <div class="info-item">
+                <span class="label"> Miembros:</span>
+                <span class="valor">{{ (grupo.miembros || []).length }}</span>
+            </div>
+            <div class="info-item">
+              <span class="label"> Rondas:</span>
+              <span class="valor">{{ grupo.rondasCompletadas }}/{{ grupo.totalRondas }}</span>
+            </div>
+          </div>
+          
+          <div class="acciones-grupo">
+            <button class="btn-secundario" (click)="abrirModalAgregarMiembro(grupo)">
+               Agregar Miembro
+            </button>
+            <button class="btn-primario" [routerLink]="['/grupos', grupo.id]">
+              Ver Detalle
+            </button>
+            <button class="btn-editar" (click)="editarGrupo(grupo)">
+              ✏️
+            </button>
+            <button class="btn-eliminar" (click)="eliminarGrupo(grupo.id, grupo.nombre)">
+              🗑️
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+  
+  <!-- Modal Crear/Editar Grupo -->
+  @if (mostrarModalGrupo()) {
+    <div class="modal" (click)="cerrarModalGrupo()">
+      <div class="modal-contenido" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ editandoGrupo() ? ' Editar Grupo' : ' Nuevo Grupo' }}</h3>
+          <button class="btn-cerrar" (click)="cerrarModalGrupo()">✖</button>
+        </div>
+        
+        <form (ngSubmit)="guardarGrupo()">
+          <div class="campo-formulario">
+            <label>Nombre del Grupo *</label>
+            <input type="text" [(ngModel)]="formularioGrupo.nombre" name="nombre" required>
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Descripción</label>
+            <textarea [(ngModel)]="formularioGrupo.descripcion" name="descripcion" rows="2"></textarea>
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Monto por Ronda *</label>
+            <input type="number" [(ngModel)]="formularioGrupo.montoPorRonda" name="monto" min="1" step="1" required>
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Total de Rondas *</label>
+            <input type="number" [(ngModel)]="formularioGrupo.totalRondas" name="totalRondas" min="1" max="52" required>
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" class="btn-secundario" (click)="cerrarModalGrupo()">Cancelar</button>
+            <button type="submit" class="btn-primario">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+  
+  <!-- Modal Agregar Miembro -->
+  @if (mostrarModalMiembro()) {
+    <div class="modal" (click)="cerrarModalMiembro()">
+      <div class="modal-contenido" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>👥 Agregar Miembro a "{{ grupoSeleccionado()?.nombre }}"</h3>
+          <button class="btn-cerrar" (click)="cerrarModalMiembro()">✖</button>
+        </div>
+        
+        <div class="campo-formulario">
+          <label>Seleccionar Usuario</label>
+          <select [(ngModel)]="usuarioSeleccionadoId">
+            <option value="">-- Seleccione --</option>
+            @for (usuario of servicio.usuarios(); track usuario.id) {
+              <option [value]="usuario.id">{{ usuario.nombre }} - {{ usuario.email }}</option>
+            }
+          </select>
+        </div>
+        
+        <div class="modal-acciones">
+          <button type="button" class="btn-secundario" (click)="cerrarModalMiembro()">Cancelar</button>
+          <button type="button" class="btn-primario" (click)="agregarMiembro()">Agregar</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

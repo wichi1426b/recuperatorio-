@@ -1,0 +1,98 @@
+<div class="usuarios-container">
+  <div class="header">
+      <h1>Gestión de Usuarios</h1>
+    <button class="btn-primary" (click)="abrirModalCrear()">
+        Nuevo Usuario
+    </button>
+  </div>
+  
+  <div class="estadisticas">
+    <div class="tarjeta-estadistica">
+        <div class="icono"></div>
+      <div class="info">
+        <h4>Total Usuarios</h4>
+        <p>{{ servicio.totalUsuarios() }}</p>
+      </div>
+    </div>
+  </div>
+  
+  @if (servicio.cargando()) {
+    <div class="cargando">
+      <div class="spinner"></div>
+      <p>Cargando usuarios...</p>
+    </div>
+  } @else {
+    <div class="tabla-container">
+      <table class="tabla-usuarios">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (usuario of servicio.usuarios(); track usuario.id) {
+            <tr>
+              <td><strong>{{ usuario.nombre }}</strong></td>
+              <td>{{ usuario.email }}</td>
+              <td>{{ usuario.telefono || '-' }}</td>
+              <td>{{ usuario.direccion || '-' }}</td>
+              <td>{{ usuario.fechaCreacion | date:'dd/MM/yyyy' }}</td>
+              <td class="acciones">
+                <button class="btn-editar" (click)="editarUsuario(usuario)" title="Editar">
+                    Editar
+                </button>
+                <button class="btn-eliminar" (click)="eliminarUsuario(usuario.id, usuario.nombre)" title="Eliminar">
+                    Eliminar
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  
+  <!-- Modal -->
+  @if (mostrarModal()) {
+    <div class="modal" (click)="cerrarModal()">
+      <div class="modal-contenido" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>{{ editandoUsuario() ? '✏️ Editar Usuario' : '👤 Nuevo Usuario' }}</h3>
+            <button class="btn-cerrar" (click)="cerrarModal()">Cerrar</button>
+        </div>
+        
+        <form (ngSubmit)="guardarUsuario()">
+          <div class="campo-formulario">
+            <label>Nombre completo *</label>
+            <input type="text" [(ngModel)]="formularioData.nombre" name="nombre" required>
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Email *</label>
+            <input type="email" [(ngModel)]="formularioData.email" name="email" required>
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Teléfono</label>
+            <input type="tel" [(ngModel)]="formularioData.telefono" name="telefono">
+          </div>
+          
+          <div class="campo-formulario">
+            <label>Dirección</label>
+            <textarea [(ngModel)]="formularioData.direccion" name="direccion" rows="2"></textarea>
+          </div>
+          
+          <div class="modal-acciones">
+            <button type="button" class="btn-secundario" (click)="cerrarModal()">Cancelar</button>
+            <button type="submit" class="btn-primario">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+</div>

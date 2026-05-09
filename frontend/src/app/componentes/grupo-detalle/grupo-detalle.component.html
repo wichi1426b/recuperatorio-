@@ -1,0 +1,114 @@
+@if (servicio.cargando()) {
+  <div class="cargando">
+    <div class="spinner"></div>
+    <p>Cargando detalles del grupo...</p>
+  </div>
+} @else if (grupo()) {
+  <div class="detalle-container">
+    <div class="header">
+      <button class="btn-volver" (click)="volver()">
+        Volver a Grupos
+      </button>
+      <h1>{{ grupo()?.nombre }}</h1>
+      <div class="estado-grupo" [class]="grupo()?.estado">
+        {{ grupo()?.estado === 'activo' ? 'Activo' : grupo()?.estado === 'finalizado' ? 'Finalizado' : 'Inactivo' }}
+      </div>
+    </div>
+    
+    <!-- Información del Grupo -->
+    <div class="info-grupo-detalle">
+      <div class="info-card">
+        <div class="info-label">Descripción</div>
+        <div class="info-valor">{{ grupo()?.descripcion || 'Sin descripción' }}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Monto por Ronda</div>
+        <div class="info-valor monto">$ {{ grupo()?.montoPorRonda }}</div>
+      </div>
+      <div class="info-card">
+        <div class="info-label">Progreso</div>
+        <div class="info-valor">
+          <div class="progreso-bar">
+            <div class="progreso-fill" [style.width.%]="(grupo()!.rondasCompletadas / grupo()!.totalRondas) * 100"></div>
+          </div>
+          <span>{{ grupo()?.rondasCompletadas }} / {{ grupo()?.totalRondas }} rondas</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Miembros del Grupo -->
+    <div class="seccion">
+      <h2>Miembros del Grupo</h2>
+      <div class="miembros-grid">
+        @for (miembro of grupo()?.miembros || []; track miembro.id) {
+          <div class="tarjeta-miembro">
+            <div class="avatar"></div>
+            <div class="miembro-info">
+              <strong>{{ miembro.nombre }}</strong>
+              <small>{{ miembro.email }}</small>
+              @if (miembro.telefono) {
+                <small>{{ miembro.telefono }}</small>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+    
+    <!-- Rondas del Grupo -->
+    <div class="seccion">
+      <h2>Rondas del Pasanaku</h2>
+      <div class="rondas-grid">
+        @for (ronda of grupo()?.rondas || []; track ronda.id) {
+          <div class="tarjeta-ronda" [class.completada]="ronda.estado === 'completada'">
+            <div class="ronda-header">
+              <h3>Ronda #{{ ronda.numeroRonda }}</h3>
+              <span class="estado-ronda" [class.completada]="ronda.estado === 'completada'">
+                {{ ronda.estado === 'completada' ? 'Completada' : 'Pendiente' }}
+              </span>
+            </div>
+            
+            <div class="ronda-body">
+              <p class="monto-ronda">Monto: $ {{ ronda.monto }}</p>
+              
+              @if (ronda.ganador) {
+                <p class="ganador">Ganador: <strong>{{ ronda.ganador.nombre }}</strong></p>
+              }
+              
+              <p class="fecha">Fecha: {{ formatearFecha(ronda.fechaProgramada) }}</p>
+              
+              @if (ronda.estado === 'pendiente') {
+                <div class="acciones-ronda">
+                  <select [(ngModel)]="ganadorSeleccionadoValue[ronda.id]" (ngModelChange)="seleccionarGanador(ronda.id, $event)">
+                    <option value="">-- Seleccionar Ganador --</option>
+                    @for (miembro of grupo()?.miembros || []; track miembro.id) {
+                      <option [value]="miembro.id">{{ miembro.nombre }}</option>
+                    }
+                  </select>
+                  <button class="btn-completar" (click)="completarRonda(ronda.id, grupo()!.id)">
+                    Completar Ronda
+                  </button>
+                </div>
+              }
+              
+              @if (ronda.pagos && ronda.pagos.length > 0) {
+                <details class="detalle-pagos">
+                  <summary>Ver Pagos ({{ ronda.pagos.length }})</summary>
+                  <div class="pagos-lista">
+                    @for (pago of ronda.pagos; track pago.id) {
+                      <div class="pago-item" [class.pagado]="pago.estado === 'completado'">
+                        <span>{{ pago.usuario?.nombre || pago.usuarioId }}</span>
+                        <span class="pago-monto">$ {{ pago.monto }}</span>
+                        <span class="pago-estado">{{ pago.estado === 'completado' ? ' Pagado' : ' Pendiente' }}</span>
+                      </div>
+                    }
+                  </div>
+                </details>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}
